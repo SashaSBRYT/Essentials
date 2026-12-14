@@ -1,3 +1,4 @@
+
 name: build
 
 on:
@@ -9,7 +10,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+          git -c protocol.version=2 fetch --depth=1 origin ${{ github.sha }}
+          git checkout FETCH_HEAD
 
       - uses: actions/setup-java@v4
         with:
